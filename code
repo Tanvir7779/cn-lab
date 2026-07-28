@@ -1,0 +1,47 @@
+en
+conf t
+int fa0/0
+ip add 197.168.1.1 255.255.255.0
+no sh
+ex
+int se2/0
+ip add 14.0.0.1 255.0.0.0
+clock rate 64000
+no sh
+ex
+ip route 182.10.0.0 255.255.0.0 se2/0
+ip route 197.168.2.0 255.255.255.0 se2/0
+
+
+
+en
+conf t
+int fa0/0
+ip add 182.10.0.1 255.255.0.0
+no sh
+ex
+int se2/0
+ip add 14.0.0.2 255.0.0.0
+no sh
+ex
+int se3/0
+ip add 17.0.0.1 255.0.0.0
+clock rate 64000
+no sh
+ex
+ip route 197.168.1.0 255.255.255.0 se2/0
+ip route 197.168.2.0 255.255.255.0 se3/0
+
+
+en
+conf t
+int fa0/0
+ip add 197.168.2.1 255.255.255.0
+no sh
+ex
+int se2/0
+ip add 17.0.0.2 255.0.0.0
+no sh
+ex
+ip route 182.10.0.0 255.255.0.0 se2/0
+ip route 197.168.1.0 255.255.255.0 se2/0
